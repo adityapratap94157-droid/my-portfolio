@@ -5,105 +5,405 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aditya Pratap | Tech Portfolio</title>
 <meta name="description" content="Aditya Pratap - Computer Science Engineering student exploring technology, AI, cybersecurity and web development.">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-:root{
---bg:#050816;--card:#0b1225;--blue:#63b3ff;--text:#eef4ff;
---muted:#98a8c6;--border:rgba(135,170,255,.16);
+:root {
+--bg:#050816;
+--card:#0b1225;
+--blue:#63b3ff;
+--text:#eef4ff;
+--muted:#98a8c6;
+--border:rgba(135,170,255,.16);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-background:var(--bg);color:var(--text);font-family:Inter,sans-serif;
-overflow-x:hidden;line-height:1.7;
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+background:var(--bg);
+color:var(--text);
+font-family:Inter,sans-serif;
+overflow-x:hidden;
+line-height:1.7;
 }
-body:before{
-content:"";position:fixed;inset:0;z-index:-2;
+
+body:before {
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
 background:
 radial-gradient(ellipse at 15% 15%,rgba(27,77,159,.2),transparent 45%),
 radial-gradient(ellipse at 80% 60%,rgba(81,40,170,.12),transparent 50%),
 radial-gradient(ellipse at 50% 100%,rgba(25,89,130,.14),transparent 45%);
 }
-a{color:inherit;text-decoration:none}
-.container{width:min(1100px,90%);margin:auto}
-nav{
-position:sticky;top:0;z-index:50;background:rgba(5,8,22,.85);
-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);
+
+a {color:inherit;text-decoration:none}
+.container {width:min(1100px,90%);margin:auto}
+
+nav {
+position:sticky;
+top:0;
+z-index:50;
+background:rgba(5,8,22,.85);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--border);
 }
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-.logo{font-family:"Space Grotesk";font-weight:700;color:white;font-size:20px}
-.logo span{color:var(--blue)}
-.navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted)}
-.navlinks a:hover{color:var(--blue)}
-.hero{min-height:90vh;display:flex;align-items:center;padding:80px 0}
-.tag{
-display:inline-block;border:1px solid var(--border);border-radius:40px;
-padding:7px 15px;color:var(--blue);font-size:13px;margin-bottom:22px;
+
+.nav-inner {
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:16px 0;
+}
+
+.logo {
+font-family:"Space Grotesk";
+font-weight:700;
+color:white;
+font-size:20px;
+}
+.logo span {color:var(--blue)}
+
+.navlinks {
+display:flex;
+gap:22px;
+font-size:13px;
+color:var(--muted);
+}
+.navlinks a:hover {color:var(--blue)}
+
+.hero {
+min-height:90vh;
+display:flex;
+align-items:center;
+padding:80px 0;
+}
+
+.tag {
+display:inline-block;
+border:1px solid var(--border);
+border-radius:40px;
+padding:7px 15px;
+color:var(--blue);
+font-size:13px;
+margin-bottom:22px;
 background:rgba(60,120,255,.05);
 }
-.hero h1{font-family:"Space Grotesk";font-size:clamp(45px,8vw,85px);
-line-height:1.1;letter-spacing:-3px;margin-bottom:20px}
-.gradient{background:linear-gradient(100deg,#fff,#8ec9ff,#8d9dff);
--webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:650px;color:var(--muted);font-size:18px}
-.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;
-transition:.25s;border:1px solid var(--border)}
-.primary{background:linear-gradient(135deg,#3b82f6,#7565ee);border:none;color:white}
-.secondary{background:rgba(255,255,255,.03)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(75,130,255,.2)}
-.section{padding:85px 0}
-.section-heading{margin-bottom:38px}
-.section-heading small{color:var(--blue);letter-spacing:3px;text-transform:uppercase}
-.section-heading h2{font-family:"Space Grotesk";font-size:36px;margin-top:8px}
-.section-heading p{color:var(--muted);margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:linear-gradient(145deg,rgba(15,24,46,.85),rgba(7,12,27,.9));
-border:1px solid var(--border);border-radius:18px;padding:26px;
-transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:rgba(100,180,255,.5)}
-.card h3{font-family:"Space Grotesk";font-size:20px;margin-bottom:10px}
-.card p{color:var(--muted);font-size:14px}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pill{padding:6px 12px;border-radius:30px;font-size:12px;
-border:1px solid var(--border);color:#b9d8ff;background:rgba(70,130,255,.07)}
-.timeline{position:relative;margin-left:10px;padding-left:30px;border-left:1px solid rgba(100,170,255,.3)}
-.timeline-card{position:relative;margin-bottom:28px}
-.timeline-card:before{content:"";position:absolute;left:-37px;top:8px;width:12px;height:12px;
-border-radius:50%;background:var(--blue);box-shadow:0 0 15px var(--blue)}
-.timeline-card .date{font-size:12px;color:var(--blue);margin-bottom:7px}
-.timeline-card ul{margin:12px 0 0 18px;color:var(--muted);font-size:14px}
-.timeline-card li{margin-bottom:7px}
-.cert-link{display:inline-block;margin-top:15px;color:var(--blue);font-size:13px;font-weight:600}
-.cert-link:hover{text-decoration:underline}
-.project-placeholder{border-style:dashed}
-.contact{text-align:center}
-.contact p{color:var(--muted);max-width:600px;margin:auto}
-.contact .buttons{justify-content:center}
-footer{padding:28px 0;text-align:center;border-top:1px solid var(--border);
-font-size:13px;color:var(--muted)}
-footer span{color:var(--blue)}
-.reveal{animation:appear 1s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:750px){
-.navlinks{gap:12px;overflow-x:auto;max-width:70%;font-size:12px}
-.hero{min-height:80vh;padding:65px 0}
-.hero h1{letter-spacing:-1.5px}
-.hero p{font-size:16px}
-.grid{grid-template-columns:1fr}
-.section{padding:65px 0}
-.section-heading h2{font-size:30px}
+
+.hero h1 {
+font-family:"Space Grotesk";
+font-size:clamp(45px,8vw,85px);
+line-height:1.1;
+letter-spacing:-3px;
+margin-bottom:20px;
 }
-.certificate-card img,
-.card img {
-    width: 100%;
-    border-radius: 12px;
-    margin-top: 15px;
-    border: 1px solid rgba(135,170,255,.16);
+
+.gradient {
+background:linear-gradient(100deg,#fff,#8ec9ff,#8d9dff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p {max-width:650px;color:var(--muted);font-size:18px}
+
+.buttons {
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.btn {
+padding:12px 20px;
+border-radius:10px;
+font-weight:600;
+font-size:14px;
+transition:.25s;
+border:1px solid var(--border);
+cursor:pointer;
+}
+
+.primary {
+background:linear-gradient(135deg,#3b82f6,#7565ee);
+border:none;
+color:white;
+}
+.secondary {background:rgba(255,255,255,.03)}
+
+.btn:hover {
+transform:translateY(-3px);
+box-shadow:0 0 25px rgba(75,130,255,.2);
+}
+
+.section {padding:85px 0}
+.section-heading {margin-bottom:38px}
+.section-heading small {
+color:var(--blue);
+letter-spacing:3px;
+text-transform:uppercase;
+}
+.section-heading h2 {
+font-family:"Space Grotesk";
+font-size:36px;
+margin-top:8px;
+}
+.section-heading p {color:var(--muted);margin-top:10px}
+
+.grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.card {
+background:linear-gradient(145deg,rgba(15,24,46,.85),rgba(7,12,27,.9));
+border:1px solid var(--border);
+border-radius:18px;
+padding:26px;
+transition:.3s;
+}
+.card:hover {
+transform:translateY(-5px);
+border-color:rgba(100,180,255,.5);
+}
+.card h3 {
+font-family:"Space Grotesk";
+font-size:20px;
+margin-bottom:10px;
+}
+.card p {color:var(--muted);font-size:14px}
+
+.pills {
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:18px;
+}
+.pill {
+padding:6px 12px;
+border-radius:30px;
+font-size:12px;
+border:1px solid var(--border);
+color:#b9d8ff;
+background:rgba(70,130,255,.07);
+}
+
+/* Journey */
+
+.timeline {
+position:relative;
+margin-left:10px;
+padding-left:30px;
+border-left:1px solid rgba(100,170,255,.3);
+}
+.timeline-card {position:relative;margin-bottom:28px}
+.timeline-card:before {
+content:"";
+position:absolute;
+left:-37px;
+top:8px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:var(--blue);
+box-shadow:0 0 15px var(--blue);
+}
+.timeline-card .date {
+font-size:12px;
+color:var(--blue);
+margin-bottom:7px;
+}
+.timeline-card ul {
+margin:12px 0 0 18px;
+color:var(--muted);
+font-size:14px;
+}
+.timeline-card li {margin-bottom:7px}
+
+/* Certificate previews */
+
+.certificate-preview {
+display:inline-flex;
+flex-direction:column;
+align-items:center;
+gap:7px;
+width:155px;
+padding:9px;
+margin-top:18px;
+background:rgba(255,255,255,.04);
+border:1px solid var(--border);
+border-radius:12px;
+cursor:pointer;
+color:var(--blue);
+font:inherit;
+font-size:12px;
+font-weight:600;
+transition:.25s;
+}
+.certificate-preview:hover {
+transform:translateY(-4px);
+border-color:var(--blue);
+box-shadow:0 5px 20px rgba(75,130,255,.15);
+}
+.certificate-preview img {
+width:100%;
+height:100px;
+object-fit:contain;
+border-radius:7px;
+background:#fff;
+}
+
+/* Certificate popup */
+
+.certificate-modal {
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+background:rgba(0,0,0,.92);
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+.certificate-modal.active {
+display:flex;
+animation:fadeIn .25s ease;
+}
+.certificate-modal img {
+max-width:95%;
+max-height:85vh;
+object-fit:contain;
+border-radius:12px;
+animation:zoomIn .3s ease;
+}
+.certificate-close {
+position:absolute;
+top:12px;
+right:24px;
+color:white;
+font-size:38px;
+background:none;
+border:none;
+cursor:pointer;
+}
+
+/* Credentials */
+
+.cert-link {
+display:inline-block;
+margin-top:15px;
+color:var(--blue);
+font-size:13px;
+font-weight:600;
+}
+.cert-link:hover {text-decoration:underline}
+.project-placeholder {border-style:dashed}
+
+/* Contact form */
+
+.contact {text-align:center}
+.contact p {
+color:var(--muted);
+max-width:600px;
+margin:auto;
+}
+.contact .buttons {justify-content:center}
+
+.contact-form {
+max-width:650px;
+margin:35px auto 0;
+padding:28px;
+text-align:left;
+background:linear-gradient(145deg,rgba(15,24,46,.85),rgba(7,12,27,.9));
+border:1px solid var(--border);
+border-radius:18px;
+}
+
+.contact-form label {
+display:block;
+color:var(--text);
+font-size:13px;
+margin-bottom:7px;
+}
+
+.contact-form input,
+.contact-form textarea {
+width:100%;
+padding:13px 14px;
+margin-bottom:18px;
+background:rgba(255,255,255,.04);
+border:1px solid var(--border);
+border-radius:9px;
+color:white;
+font:inherit;
+font-size:14px;
+outline:none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+border-color:var(--blue);
+}
+
+.contact-form textarea {
+min-height:135px;
+resize:vertical;
+}
+
+.contact-form button {width:100%}
+
+.form-note {
+font-size:12px !important;
+margin-top:12px !important;
+text-align:center;
+}
+
+footer {
+padding:28px 0;
+text-align:center;
+border-top:1px solid var(--border);
+font-size:13px;
+color:var(--muted);
+}
+footer span {color:var(--blue)}
+
+.reveal {animation:appear 1s ease both}
+
+@keyframes appear {
+from {opacity:0;transform:translateY(20px)}
+to {opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn {
+from {opacity:0}
+to {opacity:1}
+}
+@keyframes zoomIn {
+from {transform:scale(.8);opacity:.5}
+to {transform:scale(1);opacity:1}
+}
+
+@media(max-width:750px) {
+.navlinks {
+gap:12px;
+overflow-x:auto;
+max-width:70%;
+font-size:12px;
+white-space:nowrap;
+}
+.hero {min-height:80vh;padding:65px 0}
+.hero h1 {letter-spacing:-1.5px}
+.hero p {font-size:16px}
+.grid {grid-template-columns:1fr}
+.section {padding:65px 0}
+.section-heading h2 {font-size:30px}
+.contact-form {padding:20px}
 }
 </style>
 </head>
+
 <body>
 
 <nav>
@@ -127,7 +427,7 @@ footer span{color:var(--blue)}
 <p>B.Tech Computer Science student exploring technology, cybersecurity, AI and web development. Learning, experimenting and building my way forward.</p>
 <div class="buttons">
 <a class="btn primary" href="#experience">Explore My Journey ↗</a>
-<a class="btn secondary" href="https://www.linkedin.com/in/aditya-pratap2009" target="_blank">LinkedIn ↗</a>
+<a class="btn secondary" href="https://www.linkedin.com/in/aditya-pratap2009" target="_blank" rel="noopener">LinkedIn ↗</a>
 </div>
 </div>
 </section>
@@ -180,6 +480,7 @@ footer span{color:var(--blue)}
 <h2>Milestones Along the Way</h2>
 <p>Experiences that are shaping my professional journey.</p>
 </div>
+
 <div class="timeline">
 
 <div class="card timeline-card">
@@ -191,7 +492,10 @@ footer span{color:var(--blue)}
 <li>Developed communication, outreach and interpersonal skills.</li>
 <li>Gained practical experience in student engagement and professional communication.</li>
 </ul>
+<button class="certificate-preview" type="button" onclick="openCertificate('careers360.jpeg')">
 <img src="careers360.jpeg" alt="Careers360 Certificate">
+<span>View Certificate ↗</span>
+</button>
 </div>
 
 <div class="card timeline-card">
@@ -203,7 +507,10 @@ footer span{color:var(--blue)}
 <li>Managed social media outreach and promotional activities.</li>
 <li>Strengthened communication, teamwork and community engagement skills.</li>
 </ul>
-<img src="certificates/inamigos.jpg.jpeg" alt="InAmigos Certificate">
+<button class="certificate-preview" type="button" onclick="openCertificate('certificates/inamigos.jpeg')">
+<img src="certificates/inamigos.jpeg" alt="InAmigos Certificate">
+<span>View Certificate ↗</span>
+</button>
 </div>
 
 <div class="card timeline-card">
@@ -227,21 +534,21 @@ footer span{color:var(--blue)}
 <h3>Introduction to Cybersecurity</h3>
 <p><strong>Cisco Networking Academy</strong></p>
 <p>Successfully achieved student-level credential for completing the Introduction to Cybersecurity course.</p>
-<a class="cert-link" href="https://www.credly.com/badges/39ca7352-0eba-4739-8cfb-e4acc7954ced" target="_blank">View Credential ↗</a>
+<a class="cert-link" href="https://www.credly.com/badges/39ca7352-0eba-4739-8cfb-e4acc7954ced" target="_blank" rel="noopener">View Credential ↗</a>
 </div>
 
 <div class="card">
 <h3>Web Development Fundamentals</h3>
 <p><strong>IBM SkillsBuild</strong> · 1 August 2026</p>
 <p>Completed a 7-course learning path covering web development basics, HTML, CSS, JavaScript and essential web development concepts.</p>
-<a class="cert-link" href="https://www.credly.com/badges/0278334a-0c95-41f6-9c00-138be359c1c8/public_url" target="_blank">View Credential ↗</a>
+<a class="cert-link" href="https://www.credly.com/badges/0278334a-0c95-41f6-9c00-138be359c1c8/public_url" target="_blank" rel="noopener">View Credential ↗</a>
 </div>
 
 <div class="card">
 <h3>AI Tools Workshop</h3>
 <p><strong>Be10x</strong></p>
 <p>Completed an AI Tools workshop focused on exploring AI-powered tools.</p>
-<a class="cert-link" href="https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd09971727548" target="_blank">View Certificate ↗</a>
+<a class="cert-link" href="https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd09971727548" target="_blank" rel="noopener">View Certificate ↗</a>
 </div>
 
 </div>
@@ -273,15 +580,64 @@ footer span{color:var(--blue)}
 <h2>Let's Connect.</h2>
 </div>
 <p>I'm open to connecting with fellow students, developers, mentors and people passionate about technology, learning and innovation.</p>
+
+<form class="contact-form" action="https://formsubmit.co/aditya.pratap94157@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from Aditya's Portfolio">
+<input type="hidden" name="_template" value="table">
+
+<label for="name">Your Name</label>
+<input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+<label for="email">Your Email</label>
+<input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+<label for="message">Your Message</label>
+<textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+<button class="btn primary" type="submit">Send Message ↗</button>
+<p class="form-note">Your message will be sent to my email. Thank you for reaching out!</p>
+</form>
+
 <div class="buttons">
-<a class="btn primary" href="mailto:aditya.pratap94157@gmail.com">Email Me ↗</a>
-<a class="btn secondary" href="https://www.linkedin.com/in/aditya-pratap2009" target="_blank">LinkedIn ↗</a>
+<a class="btn secondary" href="mailto:aditya.pratap94157@gmail.com">Email Directly ↗</a>
+<a class="btn secondary" href="https://www.linkedin.com/in/aditya-pratap2009" target="_blank" rel="noopener">LinkedIn ↗</a>
 </div>
 </section>
 
 <footer>
-<div class="container">Designed to document my journey of <span>learning, building and exploring.</span><br>© 2026 Aditya Pratap</div>
+<div class="container">
+Designed to document my journey of <span>learning, building and exploring.</span>
+<br>© 2026 Aditya Pratap
+</div>
 </footer>
+
+<!-- Certificate popup -->
+<div class="certificate-modal" id="certificateModal" onclick="closeCertificate()">
+<button class="certificate-close" type="button" aria-label="Close certificate" onclick="closeCertificate()">&times;</button>
+<img id="certificateFull" src="" alt="Full Certificate" onclick="event.stopPropagation()">
+</div>
+
+<script>
+function openCertificate(filename) {
+    const modal = document.getElementById("certificateModal");
+    const image = document.getElementById("certificateFull");
+
+    image.src = filename;
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeCertificate() {
+    document.getElementById("certificateModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeCertificate();
+    }
+});
+</script>
 
 </body>
 </html>
